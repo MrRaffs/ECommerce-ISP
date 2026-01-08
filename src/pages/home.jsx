@@ -9,7 +9,8 @@ import {
   Smartphone,
   AccountCircle,
   Language,
-  SupportAgent,
+  HeadsetMic,
+  Search,
 } from "@mui/icons-material";
 import CssBaseline from "@mui/material/CssBaseline";
 import Button from "@mui/material/Button";
@@ -18,6 +19,8 @@ import Container from "@mui/material/Container";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 
+import PackageList from "../components/packagesList";
+
 const isSignedIn = true;
 const user = "John Doe";
 
@@ -25,9 +28,22 @@ const user = "John Doe";
 
 function AppBarComponent() {
   return (
-    <AppBar component="nav" position="static" sx={{ boxShadow: 2 }}>
-      <Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
-        <Typography variant="h2" component="h1" fontWeight="bold" sx={{}}>
+    <AppBar
+      component="nav"
+      position="static"
+      sx={{
+        boxShadow: 2,
+        paddingX: { sm: "0.5rem", md: "1.5rem", lg: "2rem" },
+      }}
+    >
+      <Toolbar
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          paddingY: "0.8rem",
+        }}
+      >
+        <Typography variant="h3" component="h1" fontWeight="bold" sx={{}}>
           D~Link
         </Typography>
 
@@ -40,7 +56,10 @@ function AppBarComponent() {
           }}
         >
           <IconButton size="small" color="inherit">
-            <SupportAgent fontSize="large" />
+            <Search fontSize="large" />
+          </IconButton>
+          <IconButton size="small" color="inherit">
+            <HeadsetMic fontSize="large" />
           </IconButton>
           {isSignedIn ? (
             <>
@@ -218,19 +237,7 @@ function UserStats() {
     </Container>
   );
 }
-// {isLoading ? (
-//         <p>Home Page</p>
-//       ) : (
-//         <Stack spacing={1}>
-//           {/* For variant="text", adjust the height via font-size */}
-//           <Skeleton variant="text" sx={{ fontSize: "1rem" }} />
 
-//           {/* For other variants, adjust the size with `width` and `height` */}
-//           <Skeleton variant="circular" width={40} height={40} />
-//           <Skeleton variant="rectangular" width={210} height={60} />
-//           <Skeleton variant="rounded" width={210} height={60} />
-//         </Stack>
-//       )}
 function boneLoader() {
   return (
     <Stack spacing={1}>
@@ -248,7 +255,9 @@ function PulsaList() {
 }
 
 function PaketDataList() {
-  return <Typography>Loading Paket Data</Typography>;
+  const isLoading = false;
+
+  return isLoading ? boneLoader() : <PackageList />;
 }
 
 function MarketTabs() {
