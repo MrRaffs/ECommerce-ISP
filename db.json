@@ -1,0 +1,9 @@
+{
+  "users": [{ "id": "1", "username": "admin", "password": "123" }],
+  "customers": [{ "id": "1", "name": "John Doe", "phone": "0812345" }],
+  "packages": [
+    { "id": "1", "name": "Basic 10GB", "price": 50000 },
+    { "id": "2", "name": "Pro 50GB", "price": 150000 }
+  ],
+  "transactions": []
+}
