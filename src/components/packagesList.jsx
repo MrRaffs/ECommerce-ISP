@@ -127,7 +127,7 @@ function boneLoader() {
   ));
 }
 
-export default function PackageList({ packageData }) {
+export default function PackageList() {
   return (
     <>
       <Box sx={{ display: "flex", justifyContent: "center", mb: 2 }}>

@@ -1,12 +1,8 @@
 // src/App.jsx
 import "./App.css";
-import {
-  createBrowserRouter,
-  RouterProvider,
-  Navigate,
-} from "react-router-dom";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
-import Login from "./pages/login.jsx";
+import LogIn from "./pages/login.jsx";
 import Register from "./pages/register.jsx";
 import Home from "./pages/home.jsx";
 import Profile from "./pages/profile.jsx";
@@ -22,7 +18,7 @@ import customTheme from "./theme.js";
 const router = createBrowserRouter([
   { path: "/", element: <Home /> },
   { path: "/home", element: <Home /> },
-  { path: "/login", element: <Login /> },
+  { path: "/login", element: <LogIn /> },
   { path: "/register", element: <Register /> },
   {
     path: "/profile",
