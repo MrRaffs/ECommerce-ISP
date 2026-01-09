@@ -1,88 +1,19 @@
 import { useState } from "react";
 import Skeleton from "@mui/material/Skeleton";
 import Stack from "@mui/material/Stack";
-import AppBar from "@mui/material/AppBar";
-import Toolbar from "@mui/material/Toolbar";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import {
-  Smartphone,
-  AccountCircle,
-  Language,
-  HeadsetMic,
-  Search,
-} from "@mui/icons-material";
+import { Smartphone, Language } from "@mui/icons-material";
 import CssBaseline from "@mui/material/CssBaseline";
-import Button from "@mui/material/Button";
-import { IconButton } from "@mui/material";
 import Container from "@mui/material/Container";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
+import { useAuth } from "../hooks/useAuth";
 
-import PackageList from "../components/packagesList";
-
-const isSignedIn = true;
-const user = "John Doe";
+import PackageList from "../components/modals/ProductList";
+import Navbar from "../components/Navbar";
 
 // I HAVE NO IDEA WHAT AM DOING
-
-function AppBarComponent() {
-  return (
-    <AppBar
-      component="nav"
-      position="static"
-      sx={{
-        boxShadow: 2,
-        paddingX: { sm: "0.5rem", md: "1.5rem", lg: "2rem" },
-      }}
-    >
-      <Toolbar
-        sx={{
-          display: "flex",
-          justifyContent: "space-between",
-          paddingY: "0.8rem",
-        }}
-      >
-        <Typography variant="h3" component="h1" fontWeight="bold" sx={{}}>
-          D~Link
-        </Typography>
-
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            direction: "row",
-            gap: 1,
-          }}
-        >
-          <IconButton size="small" color="inherit">
-            <Search fontSize="large" />
-          </IconButton>
-          <IconButton size="small" color="inherit">
-            <HeadsetMic fontSize="large" />
-          </IconButton>
-          {isSignedIn ? (
-            <>
-              <Typography
-                variant="h6"
-                component="span"
-                sx={{ flexGrow: 1, fontWeight: "bold" }}
-              ></Typography>
-
-              <IconButton size="small" color="inherit">
-                <AccountCircle fontSize="large" />
-              </IconButton>
-            </>
-          ) : (
-            <Button variant="contained" disableElevation color="error">
-              Sign In
-            </Button>
-          )}
-        </Box>
-      </Toolbar>
-    </AppBar>
-  );
-}
 
 function PromoBanner() {
   return (
@@ -107,58 +38,15 @@ function PromoBanner() {
   );
 }
 
-function StatsContainer() {
-  return (
-    <>
-      <Box
-        className="data-header"
-        sx={{
-          display: "inline-flex",
-          gap: 1,
-          width: "100%",
-          alignItems: "center",
-        }}
-      >
-        <Language />
-        <Typography variant="h6" component="span" fontWeight="bold">
-          Data Aktif
-        </Typography>
-      </Box>
-      <Box className="data-container">
-        <Box
-          className="data-stats"
-          sx={{
-            display: "flex",
-            width: "100%",
-            justifyContent: "space-between",
-            paddingLeft: 4,
-            alignItems: "end",
-          }}
-        >
-          <Box gap={1} sx={{ display: "flex", alignItems: "end" }}>
-            <Typography variant="h6" component="span" fontWeight="bold">
-              23 GB
-            </Typography>
-            <Typography variant="h6" component="span" fontWeight="bold">
-              / 30 GB
-            </Typography>
-          </Box>
-          <Typography variant="h7" component="span" fontWeight="bold">
-            30 Hari
-          </Typography>
-        </Box>
-      </Box>
-    </>
-  );
-}
-
-function UserStats() {
+function UserStats({ data }) {
+  const { name, credit, packageAmount } = { ...data };
   return (
     <Container
       className="user-stats-container"
       maxWidth="xl"
       sx={{
-        background: "lightgrey",
+        bgcolor: "primary.main",
+        color: "primary.contrastText",
         borderRadius: 2,
         boxShadow: 5,
         gap: 1,
@@ -196,7 +84,7 @@ function UserStats() {
             Selamat datang,
           </Typography>
           <Typography variant="h6" component="span" fontWeight="bold">
-            {user}
+            {name || "User"} !
           </Typography>
         </Box>
         <Box
@@ -218,7 +106,7 @@ function UserStats() {
           </Box>
           <Box className="pulsa-stats">
             <Typography component="span" fontWeight="bold">
-              Rp 25.000
+              Rp {credit.toLocaleString("id-ID") || "0"}
             </Typography>
           </Box>
         </Box>
@@ -232,32 +120,44 @@ function UserStats() {
           flexDirection: "column",
         }}
       >
-        <StatsContainer />
+        <Box
+          className="data-header"
+          sx={{
+            display: "inline-flex",
+            gap: 1,
+            width: "100%",
+            alignItems: "center",
+          }}
+        >
+          <Language />
+          <Typography variant="h6" component="span" fontWeight="bold">
+            Data Aktif
+          </Typography>
+        </Box>
+        <Box className="data-container">
+          <Box
+            className="data-stats"
+            sx={{
+              display: "flex",
+              width: "100%",
+              justifyContent: "space-between",
+              paddingLeft: 4,
+              alignItems: "end",
+            }}
+          >
+            <Box gap={1} sx={{ display: "flex", alignItems: "end" }}>
+              <Typography variant="h6" component="span" fontWeight="bold">
+                {packageAmount ? `${packageAmount} GB / ${30} GB` : "-"}
+              </Typography>
+            </Box>
+            <Typography variant="h7" component="span" fontWeight="bold">
+              30 Hari
+            </Typography>
+          </Box>
+        </Box>
       </Box>
     </Container>
   );
-}
-
-function boneLoader() {
-  return (
-    <Stack spacing={1}>
-      <Skeleton variant="rectangular" width={210} height={210} />
-      <Skeleton variant="rectangular" width={210} height={210} />
-      <Skeleton variant="rectangular" width={210} height={210} />
-    </Stack>
-  );
-}
-
-function PulsaList() {
-  const isLoading = true;
-
-  return isLoading ? boneLoader() : <Typography>Loading Pulsa Data</Typography>;
-}
-
-function PaketDataList() {
-  const isLoading = false;
-
-  return isLoading ? boneLoader() : <PackageList />;
 }
 
 function MarketTabs() {
@@ -317,12 +217,12 @@ function MarketTabs() {
       <Container>
         {value === 0 && (
           <Box sx={{ py: 3 }}>
-            <PaketDataList />
+            <PackageList type={"data"} />
           </Box>
         )}
         {value === 1 && (
           <Box sx={{ py: 3 }}>
-            <PulsaList />
+            <PackageList type={"pulsa"} />
           </Box>
         )}
       </Container>
@@ -331,6 +231,7 @@ function MarketTabs() {
 }
 
 export default function Home() {
+  const { user, isAuthenticated } = useAuth();
   return (
     <>
       <CssBaseline />
@@ -343,7 +244,7 @@ export default function Home() {
           margin: 0,
         }}
       >
-        <AppBarComponent />
+        <Navbar />
       </Box>
 
       <Container
@@ -363,7 +264,7 @@ export default function Home() {
           maxHeight: "63vh",
         }}
       >
-        <UserStats />
+        {isAuthenticated && <UserStats data={user} />}
         <PromoBanner />
       </Container>
 

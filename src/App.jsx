@@ -12,6 +12,7 @@ import Transaction from "./pages/transaction.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import ProtectedRoutes from "./utils/ProtectedRoutes.jsx";
 import { createTheme, ThemeProvider } from "@mui/material";
+import { AuthProvider } from "./context/authContext";
 
 import customTheme from "./theme.js";
 
@@ -46,8 +47,10 @@ const theme = createTheme(customTheme);
 
 export default function App() {
   return (
-    <ThemeProvider theme={theme}>
-      <RouterProvider router={router} />
-    </ThemeProvider>
+    <AuthProvider>
+      <ThemeProvider theme={theme}>
+        <RouterProvider router={router} />
+      </ThemeProvider>
+    </AuthProvider>
   );
 }

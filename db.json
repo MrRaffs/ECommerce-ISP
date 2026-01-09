@@ -1,9 +1,102 @@
 {
-  "users": [{ "id": "1", "username": "admin", "password": "123" }],
-  "customers": [{ "id": "1", "name": "John Doe", "phone": "0812345" }],
-  "packages": [
-    { "id": "1", "name": "Basic 10GB", "price": 50000 },
-    { "id": "2", "name": "Pro 50GB", "price": 150000 }
+  "users": [
+    {
+      "id": "1",
+      "name": "John Doe",
+      "phone": "+62892345678982",
+      "email": "johndoe@gmail.com",
+      "credit": 100000,
+      "packageAmount": 10,
+      "activePackageId": "2",
+      "packageExpiry": "2024-07-01T00:00:00Z"
+    },
+    {
+      "id": "2",
+      "name": "Samsudin",
+      "phone": "+62818982234567",
+      "email": "samsudin@gmail.com",
+      "credit": 2000,
+      "packageAmount": 0,
+      "activePackageId": "",
+      "packageExpiry": ""
+    },
+    {
+      "id": "6427",
+      "name": "Budi",
+      "email": "budikaporit@gmail.com",
+      "phone": "+6281234568374",
+      "password": "kaporit",
+      "packageAmount": 0,
+      "credit": 0,
+      "activePackageId": null,
+      "packageExpiry": null
+    }
   ],
-  "transactions": []
+  "packages": [
+    {
+      "id": "1",
+      "type": "data",
+      "name": "Super Seru Combo",
+      "price": 25000,
+      "validity": "28",
+      "voice": "200",
+      "data": "4",
+      "sms": "200",
+      "description": "Paket seru untuk nelpon, internet, dan SMS."
+    },
+    {
+      "id": "2",
+      "type": "data",
+      "name": "Paket Seru Bulanan",
+      "price": 80000,
+      "validity": "30",
+      "data": "40",
+      "description": "Paket hemat bulanan."
+    },
+    {
+      "id": "3",
+      "type": "data",
+      "name": "Paket Hemat",
+      "price": 15000,
+      "validity": "7",
+      "voice": "200",
+      "data": "2",
+      "description": "Paket hemat untuk internetan."
+    },
+    {
+      "id": "4",
+      "type": "pulsa",
+      "name": "Pulsa 50k",
+      "price": 50000,
+      "credit": "50000",
+      "lifetime": "30",
+      "description": "Pulsa reguler senilai 50.000."
+    },
+    {
+      "id": "5",
+      "type": "data",
+      "name": "Paket Combo Bulanan",
+      "price": 100000,
+      "validity": "30",
+      "voice": "200",
+      "data": "40",
+      "description": "Paket hemat bulanan."
+    }
+  ],
+  "transactions": [
+    {
+      "id": "1",
+      "userId": "1",
+      "productId": "2",
+      "date": "2024-06-01T10:00:00Z",
+      "status": "success"
+    },
+    {
+      "id": "2",
+      "userId": "1",
+      "productId": "4",
+      "date": "2024-06-05T12:30:00Z",
+      "status": "success"
+    }
+  ]
 }

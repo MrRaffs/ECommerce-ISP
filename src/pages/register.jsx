@@ -1,7 +1,6 @@
 import { useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import Checkbox from "@mui/material/Checkbox";
 import CssBaseline from "@mui/material/CssBaseline";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import Divider from "@mui/material/Divider";
@@ -14,7 +13,9 @@ import Stack from "@mui/material/Stack";
 import MuiCard from "@mui/material/Card";
 import { styled } from "@mui/material/styles";
 
-import ForgotPassword from "../components/ForgotPassword";
+import ForgotPassword from "../components/modals/ForgotPassword";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const Card = styled(MuiCard)(({ theme }) => ({
   display: "flex",
@@ -23,6 +24,7 @@ const Card = styled(MuiCard)(({ theme }) => ({
   width: "100%",
   padding: theme.spacing(4),
   gap: theme.spacing(2),
+  borderRadius: 10,
   margin: "auto",
   [theme.breakpoints.up("sm")]: {
     maxWidth: "450px",
@@ -36,9 +38,10 @@ const Card = styled(MuiCard)(({ theme }) => ({
 }));
 
 const SignInContainer = styled(Stack)(({ theme }) => ({
-  height: "calc((1 - var(--template-frame-height, 0)) * 100dvh)",
-  minHeight: "100%",
+  // height: "calc((1 - var(--template-frame-height, 0)) * 100dvh)",
+  minHeight: "100vh",
   padding: theme.spacing(2),
+  overflow: "auto",
   [theme.breakpoints.up("sm")]: {
     padding: theme.spacing(4),
   },
@@ -58,7 +61,9 @@ const SignInContainer = styled(Stack)(({ theme }) => ({
   },
 }));
 
-export default function Register(props) {
+export default function Register() {
+  const [nameError, setNameError] = useState(false);
+  const [nameErrorMessage, setNameErrorMessage] = useState("");
   const [emailError, setEmailError] = useState(false);
   const [emailErrorMessage, setEmailErrorMessage] = useState("");
   const [phoneError, setPhoneError] = useState(false);
@@ -67,40 +72,66 @@ export default function Register(props) {
   const [passwordErrorMessage, setPasswordErrorMessage] = useState("");
   const [open, setOpen] = useState(false);
 
+  const navigate = useNavigate();
+
   const handleClickOpen = () => {
     setOpen(true);
   };
   const handleForgotSubmit = (event) => {
     event.preventDefault();
-    //   const formData = new FormData(event.currentTarget);
-    //   const formJson = Object.fromEntries(formData.entries());
-    //   const email = formJson.email;
-    //   console.log(email);
+    // another stuff I didn't implement yet
     handleClose();
   };
   const handleClose = () => {
     setOpen(false);
   };
 
+  const handleRegister = async (formData) => {
+    try {
+      const response = await axios.post(
+        "http://localhost:3000/users",
+        formData
+      );
+      if (response.status === 201) navigate("/login");
+    } catch (error) {
+      console.error("Registration failed:", error);
+    }
+  };
+
   const handleSubmit = (event) => {
-    if (emailError || passwordError || phoneError) {
-      event.preventDefault();
+    event.preventDefault();
+    if (!validateInputs()) {
       return;
     }
-    const data = new FormData(event.currentTarget);
-    console.log({
-      email: data.get("email"),
-      phone: data.get("phone"),
-      password: data.get("password"),
-    });
+    const formData = {
+      name: event.target.name.value,
+      email: event.target.email.value,
+      phone: event.target.phone.value,
+      password: event.target.password.value,
+      credit: 0,
+      activePackageId: null,
+      packageAmount: 0,
+      packageExpiry: null,
+    };
+
+    handleRegister(JSON.stringify(formData));
   };
 
   const validateInputs = () => {
+    const name = document.getElementById("name");
     const email = document.getElementById("email");
     const password = document.getElementById("password");
     const phone = document.getElementById("phone");
 
     let isValid = true;
+    if (!name.value || !/^[a-zA-Z\s'.]{2,}$/.test(name.value)) {
+      setNameError(true);
+      setNameErrorMessage("Please enter a valid name.");
+      isValid = false;
+    } else {
+      setNameError(false);
+      setNameErrorMessage("");
+    }
 
     if (!email.value || !/\S+@\S+\.\S+/.test(email.value)) {
       setEmailError(true);
@@ -136,7 +167,14 @@ export default function Register(props) {
     <>
       <CssBaseline enableColorScheme />
       <SignInContainer direction="column" justifyContent="space-between">
-        <Box sx={{ position: "fixed", top: "1rem", right: "1rem" }} />
+        <Box
+          sx={{
+            position: "fixed",
+            top: "1rem",
+            right: "1rem",
+            maxHeight: "sm",
+          }}
+        />
         <Card variant="outlined">
           <Typography
             component="h1"
@@ -144,7 +182,7 @@ export default function Register(props) {
             variant="h4"
             sx={{ width: "100%", fontSize: "clamp(2rem, 10vw, 2.15rem)" }}
           >
-            Sign in
+            Sign up
           </Typography>
           <Box
             component="form"
@@ -157,6 +195,23 @@ export default function Register(props) {
               gap: 2,
             }}
           >
+            <FormControl>
+              <FormLabel htmlFor="name">Nama Lengkap</FormLabel>
+              <TextField
+                error={nameError}
+                helperText={nameErrorMessage}
+                id="name"
+                type="name"
+                name="name"
+                placeholder="Jane Doe"
+                autoComplete="name"
+                autoFocus
+                required
+                fullWidth
+                variant="outlined"
+                color={emailError ? "error" : "primary"}
+              />
+            </FormControl>
             <FormControl>
               <FormLabel htmlFor="email">Email</FormLabel>
               <TextField
@@ -209,10 +264,6 @@ export default function Register(props) {
                 color={passwordError ? "error" : "primary"}
               />
             </FormControl>
-            <FormControlLabel
-              control={<Checkbox value="remember" color="primary" />}
-              label="Remember me"
-            />
             <ForgotPassword
               open={open}
               handleClose={handleClose}
@@ -222,9 +273,9 @@ export default function Register(props) {
               type="submit"
               fullWidth
               variant="contained"
-              onClick={validateInputs}
+              sx={{ borderRadius: 2 }}
             >
-              Sign in
+              Sign Up
             </Button>
           </Box>
           <Link
@@ -234,7 +285,7 @@ export default function Register(props) {
             variant="body2"
             sx={{ alignSelf: "center" }}
           >
-            Forgot your password?
+            Lupa password?
           </Link>
           <Divider>or</Divider>
           <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>

@@ -13,15 +13,11 @@ import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
 import MuiCard from "@mui/material/Card";
 import { styled } from "@mui/material/styles";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
-import ForgotPassword from "../components/ForgotPassword";
-// import AppTheme from "../shared-theme/AppTheme";
-// import ColorModeSelect from "../shared-theme/ColorModeSelect";
-// import {
-//   GoogleIcon,
-//   FacebookIcon,
-//   SitemarkIcon,
-// } from "./components/CustomIcons";
+import ForgotPassword from "../components/modals/ForgotPassword";
+import { useAuth } from "../hooks/useAuth";
 
 const Card = styled(MuiCard)(({ theme }) => ({
   display: "flex",
@@ -31,6 +27,7 @@ const Card = styled(MuiCard)(({ theme }) => ({
   padding: theme.spacing(4),
   gap: theme.spacing(2),
   margin: "auto",
+  borderRadius: 10,
   [theme.breakpoints.up("sm")]: {
     maxWidth: "450px",
   },
@@ -65,22 +62,34 @@ const SignInContainer = styled(Stack)(({ theme }) => ({
   },
 }));
 
-export default function LogIn(props) {
+export default function LogIn() {
   const [emailError, setEmailError] = useState(false);
   const [emailErrorMessage, setEmailErrorMessage] = useState("");
   const [passwordError, setPasswordError] = useState(false);
   const [passwordErrorMessage, setPasswordErrorMessage] = useState("");
   const [open, setOpen] = useState(false);
 
+  const { login } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogin = async (email, password) => {
+    const { data } = await axios.get(
+      `http://localhost:3000/users?email=${email}&password=${password}`
+    );
+    if (data.length === 0) {
+      alert("Invalid email or password");
+    } else {
+      login(data[0]);
+      navigate("/home");
+    }
+  };
+
   const handleClickOpen = () => {
     setOpen(true);
   };
   const handleForgotSubmit = (event) => {
     event.preventDefault();
-    //   const formData = new FormData(event.currentTarget);
-    //   const formJson = Object.fromEntries(formData.entries());
-    //   const email = formJson.email;
-    //   console.log(email);
+    // some stuff that I didn't implement here
     handleClose();
   };
   const handleClose = () => {
@@ -88,18 +97,13 @@ export default function LogIn(props) {
   };
 
   const handleSubmit = (event) => {
-    if (emailError || passwordError) {
-      event.preventDefault();
-      return;
-    }
-    const data = new FormData(event.currentTarget);
-    console.log({
-      email: data.get("email"),
-      password: data.get("password"),
-    });
+    event.preventDefault();
+    if (!validateInputs()) return;
+
+    handleLogin(event.target.email.value, event.target.password.value);
   };
 
-  const validateInputs = () => {
+  function validateInputs() {
     const email = document.getElementById("email");
     const password = document.getElementById("password");
 
@@ -124,13 +128,23 @@ export default function LogIn(props) {
     }
 
     return isValid;
-  };
+  }
 
   return (
     <>
       <CssBaseline enableColorScheme />
-      <SignInContainer direction="column" justifyContent="space-between">
-        <Box sx={{ position: "fixed", top: "1rem", right: "1rem" }} />
+      <SignInContainer
+        className="signin-container"
+        direction="column"
+        justifyContent="space-between"
+      >
+        <Box
+          sx={{
+            position: "fixed",
+            top: "1rem",
+            right: "1rem",
+          }}
+        />
         <Card variant="outlined">
           {/* <SitemarkIcon /> */}
           <Typography
@@ -186,23 +200,20 @@ export default function LogIn(props) {
                 color={passwordError ? "error" : "primary"}
               />
             </FormControl>
-            <FormControlLabel
-              control={<Checkbox value="remember" color="primary" />}
-              label="Remember me"
-            />
-            <ForgotPassword
-              open={open}
-              handleClose={handleClose}
-              handleSubmit={handleForgotSubmit}
-            />
             <Button
               type="submit"
               fullWidth
               variant="contained"
               onClick={validateInputs}
+              sx={{ my: 2, borderRadius: 2 }}
             >
               Sign in
             </Button>
+            <ForgotPassword
+              open={open}
+              handleClose={handleClose}
+              handleSubmit={handleForgotSubmit}
+            />
           </Box>
           <Link
             component="button"
@@ -214,20 +225,28 @@ export default function LogIn(props) {
             Forgot your password?
           </Link>
           <Divider>atau masuk dengan</Divider>
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 2,
+            }}
+          >
             <Button
               fullWidth
               variant="outlined"
               onClick={() => alert("Sign in with Google")}
               // startIcon={<GoogleIcon />}
+              sx={{ borderRadius: 2 }}
             >
               Google
             </Button>
             <Button
               fullWidth
               variant="outlined"
-              onClick={() => alert("Sign in with Facebook")}
+              onClick={() => alert("Sign in with Nomor Telepon")}
               // startIcon={<FacebookIcon />}
+              sx={{ borderRadius: 2 }}
             >
               Nomor Telepon
             </Button>

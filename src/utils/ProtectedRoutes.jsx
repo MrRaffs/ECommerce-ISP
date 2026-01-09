@@ -1,10 +1,10 @@
 import { Outlet, Navigate } from "react-router-dom";
+import { useAuth } from "../hooks/useAuth";
 
-function ProtectedRoutes() {
-  // const user = localStorage.getItem("userToken");
-  const user = null;
+function ProtectedRoutes({ children }) {
+  const { isAuthenticated } = useAuth();
 
-  return user ? <Outlet /> : <Navigate to="/login" />;
+  return isAuthenticated ? children : <Navigate to="/login" />;
 }
 
 export default ProtectedRoutes;
