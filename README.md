@@ -45,11 +45,13 @@ Aplikasi frontend berbasis React + Vite untuk simulasi pembelian paket data dan 
 - Sesi user disimpan menggunakan LocalStorage
 
 **Limitasi**
-
-- Fitur filter belum bekerja
+- Fitur forgot password belum bekerja
+- Fitur filter produk belum bekerja
 - Sorting transaksi belum bekerja
+- Fitur customer support belum bekerja
 - Logic verifikasi OTP belum diimplementasikan
 - Promo banner belum ditambahkan
 - Belum menggunakan alert yang proper
+
 
 Selamat mencoba!
