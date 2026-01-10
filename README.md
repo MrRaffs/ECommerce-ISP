@@ -50,5 +50,6 @@ Aplikasi frontend berbasis React + Vite untuk simulasi pembelian paket data dan 
 - Sorting transaksi belum bekerja
 - Logic verifikasi OTP belum diimplementasikan
 - Promo banner belum ditambahkan
+- Belum menggunakan alert yang proper
 
 Selamat mencoba!
