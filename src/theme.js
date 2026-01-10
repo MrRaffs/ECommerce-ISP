@@ -12,6 +12,14 @@ const customTheme = createTheme({
         },
       },
     },
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          textTransform: "none",
+          borderRadius: 10,
+        },
+      },
+    },
   },
 });
 

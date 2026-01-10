@@ -1,37 +1,4 @@
 {
-  "users": [
-    {
-      "id": "1",
-      "name": "John Doe",
-      "phone": "+62892345678982",
-      "email": "johndoe@gmail.com",
-      "credit": 100000,
-      "packageAmount": 10,
-      "activePackageId": "2",
-      "packageExpiry": "2024-07-01T00:00:00Z"
-    },
-    {
-      "id": "2",
-      "name": "Samsudin",
-      "phone": "+62818982234567",
-      "email": "samsudin@gmail.com",
-      "credit": 2000,
-      "packageAmount": 0,
-      "activePackageId": "",
-      "packageExpiry": ""
-    },
-    {
-      "id": "6427",
-      "name": "Budi",
-      "email": "budikaporit@gmail.com",
-      "phone": "+6281234568374",
-      "password": "kaporit",
-      "packageAmount": 0,
-      "credit": 0,
-      "activePackageId": null,
-      "packageExpiry": null
-    }
-  ],
   "packages": [
     {
       "id": "1",
@@ -65,10 +32,10 @@
     },
     {
       "id": "4",
-      "type": "pulsa",
+      "type": "credit",
       "name": "Pulsa 50k",
       "price": 50000,
-      "credit": "50000",
+      "credit": 50000,
       "lifetime": "30",
       "description": "Pulsa reguler senilai 50.000."
     },
@@ -81,22 +48,170 @@
       "voice": "200",
       "data": "40",
       "description": "Paket hemat bulanan."
-    }
-  ],
-  "transactions": [
-    {
-      "id": "1",
-      "userId": "1",
-      "productId": "2",
-      "date": "2024-06-01T10:00:00Z",
-      "status": "success"
     },
     {
-      "id": "2",
-      "userId": "1",
-      "productId": "4",
-      "date": "2024-06-05T12:30:00Z",
-      "status": "success"
+      "id": "6",
+      "type": "credit",
+      "name": "Pulsa 10k",
+      "price": 10000,
+      "credit": "10000",
+      "lifetime": "30",
+      "description": "Pulsa reguler senilai 10.000."
+    },
+    {
+      "id": "7",
+      "type": "credit",
+      "name": "Pulsa 20k",
+      "price": 20000,
+      "credit": "20000",
+      "lifetime": "30",
+      "description": "Pulsa reguler senilai 20.000."
+    },
+    {
+      "id": "8",
+      "type": "credit",
+      "name": "Pulsa 30k",
+      "price": 30000,
+      "credit": "30000",
+      "lifetime": "30",
+      "description": "Pulsa reguler senilai 30.000."
+    },
+    {
+      "id": "9",
+      "type": "credit",
+      "name": "Pulsa 40k",
+      "price": 40000,
+      "credit": "40000",
+      "lifetime": "30",
+      "description": "Pulsa reguler senilai 40.000."
+    },
+    {
+      "id": "12",
+      "type": "credit",
+      "name": "Pulsa 80k",
+      "price": 80000,
+      "credit": "80000",
+      "lifetime": "30",
+      "description": "Pulsa reguler senilai 80.000."
+    },
+    {
+      "id": "14",
+      "type": "credit",
+      "name": "Pulsa 100k",
+      "price": 100000,
+      "credit": "100000",
+      "lifetime": "60",
+      "description": "Pulsa reguler senilai 100.000."
+    },
+    {
+      "id": "15",
+      "type": "credit",
+      "name": "Pulsa 200k",
+      "price": 200000,
+      "credit": "200000",
+      "lifetime": "90",
+      "description": "Pulsa reguler senilai 200.000."
+    },
+    {
+      "id": "16",
+      "type": "credit",
+      "name": "Pulsa 500k",
+      "price": 500000,
+      "credit": "500000",
+      "lifetime": "120",
+      "description": "Pulsa reguler senilai 500.000."
+    },
+    {
+      "id": "17",
+      "type": "data",
+      "name": "Paket Daily 1GB",
+      "price": 5000,
+      "validity": "1",
+      "voice": "0",
+      "data": "1",
+      "sms": "0",
+      "description": "Kuota internet 1GB untuk 24 jam."
+    },
+    {
+      "id": "18",
+      "type": "data",
+      "name": "Weekend Seru 5GB",
+      "price": 12000,
+      "validity": "3",
+      "voice": "50",
+      "data": "5",
+      "sms": "50",
+      "description": "Paket khusus akhir pekan dengan bonus nelpon."
+    },
+    {
+      "id": "19",
+      "type": "data",
+      "name": "Midnight Gaming 15GB",
+      "price": 20000,
+      "validity": "7",
+      "voice": "0",
+      "data": "15",
+      "sms": "0",
+      "description": "Kuota khusus jam 00-06 untuk gaming dan download."
+    },
+    {
+      "id": "20",
+      "type": "data",
+      "name": "Streaming Mania 20GB",
+      "price": 45000,
+      "validity": "15",
+      "voice": "100",
+      "data": "20",
+      "sms": "0",
+      "description": "Paket nonton sepuasnya dengan masa aktif 15 hari."
+    },
+    {
+      "id": "21",
+      "type": "data",
+      "name": "Ultra Work-From-Home",
+      "price": 150000,
+      "validity": "30",
+      "voice": "500",
+      "data": "100",
+      "sms": "500",
+      "description": "Paket komplit 100GB untuk produktivitas maksimal."
+    },
+    {
+      "id": "22",
+      "type": "data",
+      "name": "Lite Internet 500MB",
+      "price": 3000,
+      "validity": "1",
+      "voice": "0",
+      "data": "0.5",
+      "sms": "0",
+      "description": "Paket darurat 500MB untuk chat dan browsing ringan."
+    },
+    {
+      "id": "23",
+      "type": "data",
+      "name": "Social Media Unlimited",
+      "price": 35000,
+      "validity": "30",
+      "voice": "0",
+      "data": "10",
+      "sms": "0",
+      "description": "Kuota utama 10GB + Unlimited akses aplikasi sosial."
     }
-  ]
+  ],
+  "users": [
+    {
+      "id": "1",
+      "name": "John Doe",
+      "phone": "+628123456789",
+      "password": "123456",
+      "email": "johndoe@gmail.com",
+      "credit": 125000,
+      "simExpiry": "2026-09-29T00:00:00.000Z",
+      "packageAmount": "4",
+      "packageId": "1",
+      "packageExpiry": "2026-02-07T02:29:43.990Z"
+    }
+  ],
+  "transactions": []
 }

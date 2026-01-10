@@ -24,8 +24,12 @@ function FilterButtons() {
       sx={{
         display: "flex",
         gap: 1,
-        flexWrap: "wrap",
-        justifyContent: "center",
+        flexWrap: "nowrap",
+        justifyContent: "flex-start",
+        overflowX: "auto",
+        overflowY: "hidden",
+        width: "100%",
+        pb: 1,
       }}
     >
       {filters.map((f) => (
@@ -62,8 +66,9 @@ export default function PackageList({ type }) {
   useEffect(() => {
     const fetchProducts = async (type) => {
       try {
+        const sortCredit = type === "credit" ? "&_sort=price&_order=asc" : "";
         const response = await axios.get(
-          `http://localhost:3000/packages?type=${type}`
+          `http://localhost:3000/packages?type=${type}${sortCredit}`
         );
         setProducts(response.data);
       } catch (error) {
@@ -76,9 +81,11 @@ export default function PackageList({ type }) {
   }, [type]);
   return (
     <>
-      <Box sx={{ display: "flex", justifyContent: "center", mb: 2 }}>
-        <FilterButtons />
-      </Box>
+      {type === "data" && (
+        <Box sx={{ display: "flex", justifyContent: "center", mb: 2 }}>
+          <FilterButtons />
+        </Box>
+      )}
       <Grid
         container
         spacing={{ xs: 2, md: 3 }}

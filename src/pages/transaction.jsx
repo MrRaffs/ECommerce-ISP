@@ -9,8 +9,8 @@ import Stack from "@mui/material/Stack";
 import Divider from "@mui/material/Divider";
 import IconButton from "@mui/material/IconButton";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import axios from "axios";
 import { useAuth } from "../hooks/useAuth";
+import { useTransaction } from "../hooks/useTransaction";
 
 import {
   InternetTag,
@@ -22,10 +22,11 @@ import {
 
 export default function Transaction() {
   const { user } = useAuth();
+  const { buyPackage, buyCredit } = useTransaction();
   const { state } = useLocation();
   const navigate = useNavigate();
   const product = state?.product;
-  const { id, name, price, validity, data, credit, voice, sms, lifetime } = {
+  const { name, price, validity, data, credit, voice, sms, lifetime } = {
     ...product,
   };
 
@@ -37,36 +38,21 @@ export default function Transaction() {
     return <Navigate to="/home" />;
   }
 
-  const handlePayment = async (credit) => {
-    if (credit < price) {
-      alert("Pulsa tidak cukup untuk melakukan transaksi.");
-      return;
-    }
-
+  const handlePayment = async () => {
     setLoading(true);
-    // const transactionData = {
-    //   id: `TRX-${Date.now()}`,
-    //   userId: localStorage.getItem("userId") || "guest",
-    //   packageName: name,
-    //   price: price,
-    //   targetPhone: phoneNumber,
-    //   status: "Success",
-    //   createdAt: new Date().toISOString(),
-    // };
-
-    //   try {
-    //     // POST ke endpoint transactions di json-server
-    //     await axios.post("http://localhost:3000/transactions", transactionData);
-
-    //     alert("Pembayaran Berhasil!");
-    //     // Setelah berhasil, arahkan ke halaman Profile atau Riwayat
-    //     navigate("/profile");
-    //   } catch (error) {
-    //     console.error("Transaksi gagal:", error);
-    //     alert("Terjadi kesalahan saat memproses transaksi.");
-    //   } finally {
-    //     setLoading(false);
-    //   }
+    console.log(product.type);
+    try {
+      if (product.type === "credit") {
+        await buyCredit(product);
+      } else {
+        await buyPackage(product);
+      }
+    } catch (error) {
+      console.error("Error during purchase:", error);
+    } finally {
+      setLoading(false);
+      navigate("/home");
+    }
   };
 
   return (

@@ -34,7 +34,11 @@ export default function Navbar() {
         <Typography
           component="h1"
           fontWeight="bold"
-          sx={{ fontSize: { xs: "2rem", md: "3rem" } }}
+          onClick={() => navigate("/home")}
+          sx={{
+            fontSize: { xs: "2rem", md: "3rem" },
+            "&:hover": { cursor: "pointer" },
+          }}
         >
           D~Link
         </Typography>
@@ -74,7 +78,19 @@ export default function Navbar() {
               </IconButton>
             </>
           ) : (
-            <Button variant="contained" disableElevation bgColor="primary.main">
+            <Button
+              variant="contained"
+              disableElevation
+              bgColor="primary.main"
+              onClick={() => navigate("/login")}
+              sx={{
+                borderRadius: 10,
+                fontWeight: "bold",
+                px: 2.5,
+                py: 1.2,
+                fontSize: "1rem",
+              }}
+            >
               Sign In
             </Button>
           )}

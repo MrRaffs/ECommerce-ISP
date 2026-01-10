@@ -139,6 +139,7 @@ export default function ProductDetail({ product, open, onClose }) {
               fontWeight: "bold",
               textTransform: "none",
               fontSize: "1rem",
+              borderRadius: 10,
             }}
           >
             Beli

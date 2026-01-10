@@ -1,9 +1,7 @@
 import { useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import Checkbox from "@mui/material/Checkbox";
 import CssBaseline from "@mui/material/CssBaseline";
-import FormControlLabel from "@mui/material/FormControlLabel";
 import Divider from "@mui/material/Divider";
 import FormLabel from "@mui/material/FormLabel";
 import FormControl from "@mui/material/FormControl";
@@ -17,6 +15,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
 import ForgotPassword from "../components/modals/ForgotPassword";
+import OtpModal from "../components/modals/OtpModal";
 import { useAuth } from "../hooks/useAuth";
 
 const Card = styled(MuiCard)(({ theme }) => ({
@@ -40,8 +39,8 @@ const Card = styled(MuiCard)(({ theme }) => ({
 }));
 
 const SignInContainer = styled(Stack)(({ theme }) => ({
-  height: "calc((1 - var(--template-frame-height, 0)) * 100dvh)",
-  minHeight: "100%",
+  minHeight: "100vh",
+  overflow: "auto",
   padding: theme.spacing(2),
   [theme.breakpoints.up("sm")]: {
     padding: theme.spacing(4),
@@ -67,20 +66,51 @@ export default function LogIn() {
   const [emailErrorMessage, setEmailErrorMessage] = useState("");
   const [passwordError, setPasswordError] = useState(false);
   const [passwordErrorMessage, setPasswordErrorMessage] = useState("");
+  const [phoneError, setPhoneError] = useState(false);
+  const [phoneErrorMessage, setPhoneErrorMessage] = useState("");
+
+  const [isEmailLogin, setIsEmailLogin] = useState(false);
   const [open, setOpen] = useState(false);
+  const [otpOpen, setOtpOpen] = useState(false);
+  const [tempUser, setTempUser] = useState(null);
 
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  const handleLogin = async (email, password) => {
-    const { data } = await axios.get(
-      `http://localhost:3000/users?email=${email}&password=${password}`
-    );
-    if (data.length === 0) {
-      alert("Invalid email or password");
-    } else {
-      login(data[0]);
+  const handleOtpSuccess = () => {
+    if (tempUser) {
+      login(tempUser);
+      setOtpOpen(false);
       navigate("/home");
+    }
+  };
+
+  const handleLogin = async (isEmailLogin, loginData) => {
+    let query;
+    if (isEmailLogin) {
+      query = `email=${encodeURIComponent(
+        loginData.email
+      )}&password=${encodeURIComponent(loginData.password)}`;
+    } else {
+      let phoneInput = loginData.phone;
+      if (phoneInput.startsWith("0")) {
+        phoneInput = "+62" + phoneInput.slice(1);
+      }
+      query = `phone=${encodeURIComponent(phoneInput)}`;
+    }
+
+    const { data } = await axios.get(`http://localhost:3000/users?${query}`);
+
+    if (data.length === 0) {
+      isEmailLogin
+        ? (setEmailError(true),
+          setPasswordError(true),
+          setEmailErrorMessage("Email atau password salah"))
+        : (setPhoneError(true),
+          setPhoneErrorMessage("Nomor telepon tidak terdaftar"));
+    } else {
+      setTempUser(data[0]);
+      setOtpOpen(true);
     }
   };
 
@@ -100,35 +130,59 @@ export default function LogIn() {
     event.preventDefault();
     if (!validateInputs()) return;
 
-    handleLogin(event.target.email.value, event.target.password.value);
+    const formData = isEmailLogin
+      ? {
+          email: event.target.email.value,
+          password: event.target.password.value,
+        }
+      : { phone: event.target.phone.value };
+
+    handleLogin(isEmailLogin, formData);
   };
 
-  function validateInputs() {
-    const email = document.getElementById("email");
-    const password = document.getElementById("password");
-
+  const validateInputs = () => {
     let isValid = true;
 
-    if (!email.value || !/\S+@\S+\.\S+/.test(email.value)) {
-      setEmailError(true);
-      setEmailErrorMessage("Please enter a valid email address.");
-      isValid = false;
-    } else {
-      setEmailError(false);
-      setEmailErrorMessage("");
-    }
+    if (isEmailLogin) {
+      const email = document.getElementById("email");
+      const password = document.getElementById("password");
 
-    if (!password.value || password.value.length < 6) {
-      setPasswordError(true);
-      setPasswordErrorMessage("Password must be at least 6 characters long.");
-      isValid = false;
+      if (!email.value || !/\S+@\S+\.\S+/.test(email.value)) {
+        setEmailError(true);
+        setEmailErrorMessage("Please enter a valid email address.");
+        isValid = false;
+      } else {
+        setEmailError(false);
+        setEmailErrorMessage("");
+      }
+
+      if (!password.value || password.value.length < 6) {
+        setPasswordError(true);
+        setPasswordErrorMessage("Password must be at least 6 characters long.");
+        isValid = false;
+      } else {
+        setPasswordError(false);
+        setPasswordErrorMessage("");
+      }
     } else {
-      setPasswordError(false);
-      setPasswordErrorMessage("");
+      const phone = document.getElementById("phone");
+
+      if (!phone.value) {
+        setPhoneError(true);
+        setPhoneErrorMessage("Phone number cannot be empty.");
+        isValid = false;
+      } else if (!/^(\+628|08)\d{7,11}$/.test(phone.value)) {
+        setPhoneError(true);
+        setPhoneErrorMessage("Please enter a valid phone number.");
+        isValid = false;
+      } else {
+        setPhoneError(false);
+        setPhoneErrorMessage("");
+      }
     }
 
     return isValid;
-  }
+  };
 
   return (
     <>
@@ -145,7 +199,25 @@ export default function LogIn() {
             right: "1rem",
           }}
         />
+
         <Card variant="outlined">
+          <Box textAlign={"center"}>
+            <Button
+              variant="text"
+              textAlign="center"
+              fullWidth={false}
+              onClick={() => navigate("/home")}
+              sx={{
+                padding: 0,
+                fontSize: { xs: "2rem", md: "3rem" },
+                fontWeight: "bold",
+                color: "primary.main",
+                "&:hover": { backgroundColor: "transparent" },
+              }}
+            >
+              D~Link
+            </Button>
+          </Box>
           {/* <SitemarkIcon /> */}
           <Typography
             component="h1"
@@ -166,40 +238,64 @@ export default function LogIn() {
               gap: 2,
             }}
           >
-            <FormControl>
-              <FormLabel htmlFor="email">Email</FormLabel>
-              <TextField
-                error={emailError}
-                helperText={emailErrorMessage}
-                id="email"
-                type="email"
-                name="email"
-                placeholder="your@email.com"
-                autoComplete="email"
-                autoFocus
-                required
-                fullWidth
-                variant="outlined"
-                color={emailError ? "error" : "primary"}
-              />
-            </FormControl>
-            <FormControl>
-              <FormLabel htmlFor="password">Password</FormLabel>
-              <TextField
-                error={passwordError}
-                helperText={passwordErrorMessage}
-                name="password"
-                placeholder="••••••"
-                type="password"
-                id="password"
-                autoComplete="current-password"
-                autoFocus
-                required
-                fullWidth
-                variant="outlined"
-                color={passwordError ? "error" : "primary"}
-              />
-            </FormControl>
+            {isEmailLogin ? (
+              <>
+                <FormControl>
+                  <FormLabel htmlFor="email">Email</FormLabel>
+                  <TextField
+                    error={emailError}
+                    helperText={emailErrorMessage}
+                    id="email"
+                    type="email"
+                    name="email"
+                    placeholder="your@email.com"
+                    autoComplete="email"
+                    autoFocus
+                    required
+                    fullWidth
+                    variant="outlined"
+                    color={emailError ? "error" : "primary"}
+                  />
+                </FormControl>
+                <FormControl>
+                  <FormLabel htmlFor="password">Password</FormLabel>
+                  <TextField
+                    error={passwordError}
+                    helperText={passwordErrorMessage}
+                    name="password"
+                    placeholder="••••••"
+                    type="password"
+                    id="password"
+                    autoComplete="current-password"
+                    autoFocus
+                    required
+                    fullWidth
+                    variant="outlined"
+                    color={passwordError ? "error" : "primary"}
+                  />
+                </FormControl>
+              </>
+            ) : (
+              <FormControl>
+                <FormLabel htmlFor="phone">Phone Number</FormLabel>
+                <TextField
+                  error={phoneError}
+                  helperText={phoneErrorMessage}
+                  name="phone"
+                  placeholder="+62"
+                  defaultValue="+62"
+                  type="tel"
+                  id="phone"
+                  autoComplete="current-phone"
+                  autoFocus
+                  required
+                  fullWidth
+                  variant="outlined"
+                  color={phoneError ? "error" : "primary"}
+                />
+              </FormControl>
+            )}
+
             <Button
               type="submit"
               fullWidth
@@ -235,20 +331,22 @@ export default function LogIn() {
             <Button
               fullWidth
               variant="outlined"
-              onClick={() => alert("Sign in with Google")}
-              // startIcon={<GoogleIcon />}
+              onClick={() => {
+                setIsEmailLogin(!isEmailLogin);
+              }}
+              // startIcon={<FacebookIcon />}
               sx={{ borderRadius: 2 }}
             >
-              Google
+              {isEmailLogin ? "Nomor Telepon" : "Email"}
             </Button>
             <Button
               fullWidth
               variant="outlined"
-              onClick={() => alert("Sign in with Nomor Telepon")}
-              // startIcon={<FacebookIcon />}
+              onClick={() => alert("Fitur belum tersedia")}
+              // startIcon={<GoogleIcon />}
               sx={{ borderRadius: 2 }}
             >
-              Nomor Telepon
+              Google
             </Button>
             <Typography sx={{ textAlign: "center" }}>
               Don&apos;t have an account?{" "}
@@ -262,6 +360,11 @@ export default function LogIn() {
             </Typography>
           </Box>
         </Card>
+        <OtpModal
+          open={otpOpen}
+          handleClose={() => setOtpOpen(false)}
+          onSuccess={handleOtpSuccess}
+        />
       </SignInContainer>
     </>
   );

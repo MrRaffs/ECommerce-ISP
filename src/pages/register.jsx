@@ -2,7 +2,6 @@ import { useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import CssBaseline from "@mui/material/CssBaseline";
-import FormControlLabel from "@mui/material/FormControlLabel";
 import Divider from "@mui/material/Divider";
 import FormLabel from "@mui/material/FormLabel";
 import FormControl from "@mui/material/FormControl";
@@ -13,6 +12,8 @@ import Stack from "@mui/material/Stack";
 import MuiCard from "@mui/material/Card";
 import { styled } from "@mui/material/styles";
 
+import { useAuth } from "../hooks/useAuth.jsx";
+import OtpModal from "../components/modals/OtpModal";
 import ForgotPassword from "../components/modals/ForgotPassword";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
@@ -37,7 +38,7 @@ const Card = styled(MuiCard)(({ theme }) => ({
   }),
 }));
 
-const SignInContainer = styled(Stack)(({ theme }) => ({
+const SignUpContainer = styled(Stack)(({ theme }) => ({
   // height: "calc((1 - var(--template-frame-height, 0)) * 100dvh)",
   minHeight: "100vh",
   padding: theme.spacing(2),
@@ -70,9 +71,12 @@ export default function Register() {
   const [phoneErrorMessage, setPhoneErrorMessage] = useState("");
   const [passwordError, setPasswordError] = useState(false);
   const [passwordErrorMessage, setPasswordErrorMessage] = useState("");
-  const [open, setOpen] = useState(false);
 
+  const [otpOpen, setOtpOpen] = useState(false);
+  const [tempUser, setTempUser] = useState(null);
+  const [open, setOpen] = useState(false);
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -86,13 +90,23 @@ export default function Register() {
     setOpen(false);
   };
 
+  const handleOtpSuccess = async () => {
+    if (tempUser) {
+      await handleRegister(tempUser);
+    }
+  };
+
   const handleRegister = async (formData) => {
     try {
       const response = await axios.post(
         "http://localhost:3000/users",
         formData
       );
-      if (response.status === 201) navigate("/login");
+      if (response.status === 201) {
+        login(response.data); //new ID included
+        setOtpOpen(false);
+        navigate("/login");
+      }
     } catch (error) {
       console.error("Registration failed:", error);
     }
@@ -103,18 +117,27 @@ export default function Register() {
     if (!validateInputs()) {
       return;
     }
+    const currentDate = new Date();
+    currentDate.setDate(currentDate.getDate() + 90);
+    let phoneInput = event.target.phone.value;
+    if (phoneInput.startsWith("0")) {
+      phoneInput = "+62" + phoneInput.slice(1);
+    }
+
     const formData = {
       name: event.target.name.value,
       email: event.target.email.value,
-      phone: event.target.phone.value,
+      phone: phoneInput,
       password: event.target.password.value,
       credit: 0,
-      activePackageId: null,
+      simExpiry: currentDate.toISOString(),
       packageAmount: 0,
+      activePackageId: null,
       packageExpiry: null,
     };
-
-    handleRegister(JSON.stringify(formData));
+    setTempUser(formData);
+    setOtpOpen(true);
+    // handleRegister(JSON.stringify(formData));
   };
 
   const validateInputs = () => {
@@ -151,7 +174,7 @@ export default function Register() {
       setPasswordErrorMessage("");
     }
 
-    if (!phone.value || !/^(\+62|0)\d{8,12}$/.test(phone.value)) {
+    if (!phone.value || !/^(\+628|08)\d{7,11}$/.test(phone.value)) {
       setPhoneError(true);
       setPhoneErrorMessage("Please enter a valid phone number.");
       isValid = false;
@@ -166,7 +189,7 @@ export default function Register() {
   return (
     <>
       <CssBaseline enableColorScheme />
-      <SignInContainer direction="column" justifyContent="space-between">
+      <SignUpContainer direction="column" justifyContent="space-between">
         <Box
           sx={{
             position: "fixed",
@@ -176,6 +199,23 @@ export default function Register() {
           }}
         />
         <Card variant="outlined">
+          <Box textAlign={"center"}>
+            <Button
+              variant="text"
+              textAlign="center"
+              fullWidth={false}
+              onClick={() => navigate("/home")}
+              sx={{
+                padding: 0,
+                fontSize: { xs: "2rem", md: "3rem" },
+                fontWeight: "bold",
+                color: "primary.main",
+                "&:hover": { backgroundColor: "transparent" },
+              }}
+            >
+              D~Link
+            </Button>
+          </Box>
           <Typography
             component="h1"
             fontWeight="bold"
@@ -297,7 +337,12 @@ export default function Register() {
             </Typography>
           </Box>
         </Card>
-      </SignInContainer>
+        <OtpModal
+          open={otpOpen}
+          handleClose={() => setOtpOpen(false)}
+          onSuccess={handleOtpSuccess}
+        />
+      </SignUpContainer>
     </>
   );
 }

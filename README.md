@@ -1,16 +1,54 @@
-# React + Vite
+# Ecommerce ISP — Frontend Prototype
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplikasi frontend berbasis React + Vite untuk simulasi pembelian paket data dan pulsa dengan API mock menggunakan json-server.
 
-Currently, two official plugins are available:
+**Prasyarat**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Node.js v18 atau lebih baru (termasuk npm)
+- json-server
+- Browser modern (Chrome/Edge/Firefox)
 
-## React Compiler
+**Cara Menjalankan**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Install json-server secara global**
 
-## Expanding the ESLint configuration
+  ```bash
+  npm i -g json-server
+  ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Instal dependensi:**
+
+  ```bash
+  npm install
+  ```
+
+- **Jalankan frontend (Vite dev server):**
+
+  ```bash
+  npm run dev
+  ```
+
+  Buka URL yang muncul (default: http://localhost:5173).
+
+- **Jalankan API mock (json-server) di terminal lain):**
+
+  ```bash
+  npx json-server --watch db.json --port 3000
+  ```
+
+  Data API berada di [db.json](db.json). Endpoint utama: http://localhost:3000
+
+**Catatan Penting**
+
+- Masukan kode 4 digit OTP apapun untuk melanjutkan (misal: 0000)
+- Login mendukung dua mode: email+password atau nomor telepon. Validasi input mengikuti format Indonesia (`+62` atau `0`).
+- Sesi user disimpan menggunakan LocalStorage
+
+**Limitasi**
+
+- Fitur filter belum bekerja
+- Sorting transaksi belum bekerja
+- Logic verifikasi OTP belum diimplementasikan
+- Promo banner belum ditambahkan
+
+Selamat mencoba!
